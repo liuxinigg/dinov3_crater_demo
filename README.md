@@ -5,7 +5,6 @@ The external repositories and weights may be stored locally as follows:
 
 <project-root>/
 ├── deps/
-│   ├── README.md
 │   ├── dinov3/         
 │   └── INSID3/       
 └── weights/backbones
