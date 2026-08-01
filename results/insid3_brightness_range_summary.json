@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "crop_tif": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/data/original/A13_SIVB_center_1024.tif",
+    "candidate_csv": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/candidate_boxes.csv",
+    "insid3_root": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/INSID3-main",
+    "reference_image": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/INSID3-main/references/lunar_crater/A13SIVB.png",
+    "reference_mask": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/INSID3-main/references/lunar_crater/A13SIVB_mask.png"
+  },
+  "fixed_settings": {
+    "model_size": "large",
+    "image_size": 768,
+    "svd_components": 256,
+    "device": "cuda",
+    "expand_factor": 2.0,
+    "mask_threshold": 0.5,
+    "border_margin_px": 3,
+    "min_component_area_model_px": 3,
+    "min_final_mask_pixels": 10,
+    "ranking_metric": "mask_internal_brightness_range",
+    "ranking_definition": "max(raw GeoTIFF DN in final mask) - min(raw GeoTIFF DN in final mask)"
+  },
+  "counts": {
+    "input_candidates": 25,
+    "retained_candidates": 12,
+    "failed_candidates": 0,
+    "montage_candidates": 12
+  },
+  "outputs": {
+    "all_candidates_csv": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_candidates_all.csv",
+    "ranked_candidates_csv": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/brightness_range_ranked_candidates.csv",
+    "filtered_masks_overlay": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_filtered_masks_overlay.png",
+    "ranking_overlay": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/brightness_range_ranking_overlay.png",
+    "ranked_montage": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/brightness_range_ranked_montage.png",
+    "patch_directory": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_candidate_patches",
+    "mask_directory": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_final_masks",
+    "patch_overlay_directory": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_patch_mask_overlays"
+  }
+}

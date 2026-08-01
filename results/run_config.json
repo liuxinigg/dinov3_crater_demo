@@ -1,0 +1,27 @@
+{
+  "input_tif": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/data/original/A13_SIVB_center_1024.tif",
+  "device": "cuda:0",
+  "model_name": "dinov3_vitl16",
+  "dinov3_repo": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/dinov3",
+  "weight_path": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/weights/backbones/dinov3_vitl16_pretrain_sat493m-eadcf0ff.pth",
+  "image_width": 1024,
+  "image_height": 1024,
+  "dino_input_size": 448,
+  "patch_size": 16,
+  "feature_grid": [
+    28,
+    28
+  ],
+  "feature_weight": 0.5,
+  "brightness_weight": 0.5,
+  "percentile": 95.0,
+  "threshold": 0.5435168743133545,
+  "resolution_m_per_pixel": null,
+  "max_box_size_px": null,
+  "num_candidates": 25,
+  "outputs": {
+    "candidate_csv": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/candidate_boxes.csv",
+    "detection_overlay": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/detection_result_red_boxes.png",
+    "score_map": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/zero_shot_score_map.png"
+  }
+}
