@@ -1,10 +1,10 @@
 {
   "inputs": {
-    "crop_tif": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/data/original/A13_SIVB_center_1024.tif",
-    "candidate_csv": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/candidate_boxes.csv",
-    "insid3_root": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/INSID3-main",
-    "reference_image": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/INSID3-main/references/lunar_crater/A13SIVB.png",
-    "reference_mask": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/deps/INSID3-main/references/lunar_crater/A13SIVB_mask.png"
+    "crop_tif": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/data/original/A13_SIVB_center_1024.tif",
+    "candidate_csv": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/candidate_boxes.csv",
+    "insid3_root": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/deps/INSID3-main",
+    "reference_image": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/deps/INSID3-main/references/lunar_crater/A13SIVB.png",
+    "reference_mask": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/deps/INSID3-main/references/lunar_crater/A13SIVB_mask.png"
   },
   "fixed_settings": {
     "model_size": "large",
@@ -20,19 +20,19 @@
     "ranking_definition": "max(raw GeoTIFF DN in final mask) - min(raw GeoTIFF DN in final mask)"
   },
   "counts": {
-    "input_candidates": 25,
-    "retained_candidates": 12,
+    "input_candidates": 192,
+    "retained_candidates": 23,
     "failed_candidates": 0,
-    "montage_candidates": 12
+    "montage_candidates": 20
   },
   "outputs": {
-    "all_candidates_csv": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_candidates_all.csv",
-    "ranked_candidates_csv": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/brightness_range_ranked_candidates.csv",
-    "filtered_masks_overlay": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_filtered_masks_overlay.png",
-    "ranking_overlay": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/brightness_range_ranking_overlay.png",
-    "ranked_montage": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/brightness_range_ranked_montage.png",
-    "patch_directory": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_candidate_patches",
-    "mask_directory": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_final_masks",
-    "patch_overlay_directory": "/inspur-raid6/data_storage/liuxin/LROC_NAC_Batch_Project/dinov3_crater_demo_workspace2/results/insid3_patch_mask_overlays"
+    "all_candidates_csv": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/insid3_candidates_all.csv",
+    "ranked_candidates_csv": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/brightness_range_ranked_candidates.csv",
+    "filtered_masks_overlay": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/insid3_filtered_masks_overlay.png",
+    "ranking_overlay": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/brightness_range_ranking_overlay.png",
+    "ranked_montage": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/brightness_range_ranked_montage.png",
+    "patch_directory": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/insid3_candidate_patches",
+    "mask_directory": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/insid3_final_masks",
+    "patch_overlay_directory": "/inspur-raid6/data_storage/liuxin/dinov3_crater_demo/results/insid3_patch_mask_overlays"
   }
 }

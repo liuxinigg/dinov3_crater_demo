@@ -123,7 +123,7 @@ def reset_directory(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
 
 
-def robust_uint8(array, p_low: float = 1.0, p_high: float = 99.0):
+def robust_uint8(array, p_low: float = 1.0, p_high: float = 99.9):
     import numpy as np
 
     arr = np.asarray(array, dtype=np.float32)

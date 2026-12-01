@@ -43,7 +43,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 WORKSPACE_ROOT = SCRIPT_DIR.parent
 
 INPUT_TIF = WORKSPACE_ROOT / "data" / "original" / "A13_SIVB_center_1024.tif"
-DINOV3_REPO = WORKSPACE_ROOT / "deps" / "dino"
+DINOV3_REPO = WORKSPACE_ROOT / "deps" / "dinov3"
 DINOV3_WEIGHT = (
     WORKSPACE_ROOT
     / "deps"
@@ -55,7 +55,7 @@ RESULTS_DIR = WORKSPACE_ROOT / "results"
 
 # Fixed backbone and preprocessing settings.
 MODEL_NAME = "dinov3_vitl16"
-DINO_INPUT_SIZE = 448
+DINO_INPUT_SIZE = 1024
 PATCH_SIZE = 16
 DINO_MEAN = (0.430, 0.411, 0.296)
 DINO_STD = (0.213, 0.156, 0.143)
@@ -63,7 +63,7 @@ DINO_STD = (0.213, 0.156, 0.143)
 # Fixed zero-shot scoring settings.
 FEATURE_WEIGHT = 0.5
 BRIGHTNESS_WEIGHT = 0.5
-PERCENTILE = 95.0
+PERCENTILE = 90.0
 LOCAL_KERNEL_SIZE = 5
 
 # Fixed candidate filtering settings.
@@ -115,7 +115,7 @@ def require_dir(path: Path, label: str) -> None:
         raise FileNotFoundError(f"Missing {label}: {path}")
 
 
-def robust_uint8(array, p_low: float = 1.0, p_high: float = 99.0):
+def robust_uint8(array, p_low: float = 1.0, p_high: float = 99.9):
     import numpy as np
 
     array = np.asarray(array, dtype=np.float32)
@@ -275,7 +275,7 @@ def run_detection():
     local_mean = F.normalize(local_mean, dim=1)
     cosine_similarity = (local_input * local_mean).sum(dim=1)
     feature_score = (1.0 - cosine_similarity)[0].numpy()
-    feature_score = normalize_score_map(feature_score, 1.0, 99.0)
+    feature_score = normalize_score_map(feature_score, 1.0, 99.9)
 
     # Brightness saliency score.
     gray = np.asarray(input_image.convert("L"), dtype=np.float32) / 255.0
@@ -284,7 +284,7 @@ def run_detection():
         (grid_size, grid_size),
         interpolation=cv2.INTER_AREA,
     )
-    brightness_score = normalize_score_map(brightness_score, 5.0, 99.0)
+    brightness_score = normalize_score_map(brightness_score, 5.0, 99.9)
 
     combined_score = (
         FEATURE_WEIGHT * feature_score + BRIGHTNESS_WEIGHT * brightness_score
